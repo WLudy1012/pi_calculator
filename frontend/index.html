@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圆周率 π 计算器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>圆周率 <span class="pi-symbol">π</span> 计算器</h1>
+      <p class="subtitle">Chudnovsky 二分法 · spigot 流式 · worker_threads 多线程</p>
+    </header>
+
+    <section class="card status" id="status-card">
+      <h2>硬件与加速状态</h2>
+      <div class="status-grid">
+        <div class="status-item"><span class="k">CPU</span><span class="v" id="status-cpu">检测中…</span></div>
+        <div class="status-item"><span class="k">工作线程</span><span class="v" id="status-workers">—</span></div>
+        <div class="status-item wide"><span class="k">GPU</span><span class="v" id="status-gpu">检测中…</span></div>
+        <div class="status-item wide"><span class="k">NPU</span><span class="v" id="status-npu">检测中…</span></div>
+      </div>
+    </section>
+
+    <section class="card controls">
+      <div class="engine-row">
+        <label for="engine">计算引擎</label>
+        <select id="engine">
+          <option value="chudnovsky" selected>Chudnovsky 二分法（最快，默认）</option>
+          <option value="multi">多线程并行（worker_threads）</option>
+          <option value="spigot">Spigot 流式（慢，教学用）</option>
+        </select>
+      </div>
+
+      <label for="digits">小数位数（1 – <span id="max-digits">200000</span>）</label>
+      <div class="input-row">
+        <input type="number" id="digits" min="1" max="200000" value="100" />
+        <button id="calc" class="primary" type="button">计算 π</button>
+      </div>
+      <input type="range" id="digits-range" min="1" max="200000" value="100" />
+      <div class="presets">
+        <span>快捷：</span>
+        <button class="preset" type="button" data-digits="100">100</button>
+        <button class="preset" type="button" data-digits="1000">1,000</button>
+        <button class="preset" type="button" data-digits="10000">10,000</button>
+        <button class="preset" type="button" data-digits="50000">50,000</button>
+        <button class="preset" type="button" data-digits="200000">200,000</button>
+      </div>
+      <p class="hint">Enter 键也可触发计算；位数越大耗时越长。</p>
+    </section>
+
+    <section class="card result hidden" id="result-card">
+      <div class="result-head">
+        <span class="stat">小数位数：<strong id="stat-digits">0</strong></span>
+        <span class="stat">引擎：<strong id="stat-engine">—</strong></span>
+        <span class="stat">耗时：<strong id="stat-time">0</strong> ms</span>
+        <button id="copy" class="ghost" type="button">复制</button>
+      </div>
+      <div class="pi-display" id="pi-display"></div>
+    </section>
+
+    <section class="card history hidden" id="history-card">
+      <h2>历史记录</h2>
+      <ul id="history-list"></ul>
+    </section>
+
+    <footer>
+      <p>后端 API：<code>GET /api/pi?digits=100&amp;engine=chudnovsky</code> · 前端运行于 <code>127.0.0.1:3000</code></p>
+    </footer>
+  </main>
+
+  <div class="spinner hidden" id="spinner"></div>
+  <script src="app.js"></script>
+</body>
+</html>
